@@ -115,8 +115,24 @@ scripts/deploy-landing.sh
 scripts/deploy-logs.sh
 ```
 
-`mailserver` and `certbot` only need touching when their own config changes - see
-`docker/mailserver/README.md` and `docker/certbot/init-letsencrypt.sh`.
+`mailserver` only needs touching when its own config changes - see
+`docker/mailserver/README.md`.
+
+### TLS certificates
+
+`docker/certbot/init-letsencrypt.sh` issues the certificates once. After that, a cron job on the
+VPS renews them and reloads nginx. Add it with `crontab -e`, as a user that may run `docker`:
+
+```cron
+17 4,16 * * * /path/to/split-even-wiser/scripts/renew-certs.sh >> "$HOME/certbot-renew.log" 2>&1
+```
+
+Certbot only renews certificates that are close to expiring, so running it twice a day is fine.
+To test the setup without renewing anything:
+
+```bash
+scripts/renew-certs.sh --dry-run
+```
 
 ## Repository layout
 
