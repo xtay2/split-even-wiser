@@ -51,10 +51,8 @@ $COMPOSE run --rm --entrypoint sh certbot -c "
     --email $EMAIL --agree-tos --no-eff-email
 "
 
-echo "==> Starting the renewal loop"
-$COMPOSE up -d certbot
-
 echo "==> Starting mailserver with its Let's Encrypt certificate"
 $COMPOSE up -d mailserver
 
 echo "Done. https://$DOMAIN should now be live."
+echo "Now set up the renewal cron job, see 'TLS certificates' in README.md."

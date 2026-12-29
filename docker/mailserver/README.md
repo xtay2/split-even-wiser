@@ -65,5 +65,5 @@ self-signed `.local` config above.
    - Name: `_dmarc.split-even-wiser.com`
    - Value: `v=DMARC1; p=none; rua=mailto:postmaster@split-even-wiser.com`
 
-Certs auto-renew via the existing `certbot` service - no separate renewal setup needed for
-the mail cert. DKIM keys don't expire and don't need renewal.
+Certs are renewed by the `scripts/renew-certs.sh` cron job (see "TLS certificates" in the root
+`README.md`) - no separate renewal setup needed for the mail cert. DKIM keys don't expire and don't need renewal.

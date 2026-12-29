@@ -3,7 +3,7 @@
 # `mailhog`):
 #
 #   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d \
-#     postgres redis app queue nginx certbot
+#     postgres redis app queue nginx
 #
 # See docker/certbot/init-letsencrypt.sh for one-time TLS bootstrap before the
 # first `up`.
@@ -46,13 +46,14 @@ services:
     volumes:
       - certbot-conf:/etc/letsencrypt:ro
 
+  # One-shot, not a long-running service: scripts/renew-certs.sh runs it from cron.
+  # The profile keeps a plain `up` from starting it.
   certbot:
     image: certbot/certbot
-    restart: unless-stopped
+    profiles: ["certbot"]
     volumes:
       - certbot-conf:/etc/letsencrypt
       - certbot-webroot:/var/www/certbot
-    entrypoint: sh -c "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot; sleep 12h & wait $${!}; done"
 
 volumes:
   frontend-dist:
